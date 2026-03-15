@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Centro de Idiomas UMAD - Registro</title>
+
+    <style>
+
+        /* ---------- ESTILO GENERAL ---------- */
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg,#1d4e89,#4fa3d1);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* ---------- CONTENEDOR ---------- */
+
+        .contenedor {
+            background: white;
+            padding: 40px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            text-align: center;
+            border-top: 10px solid #d62828;
+        }
+
+        /* ---------- LOGO ---------- */
+
+        .logo {
+            width: 220px;
+            max-width: 80%;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- TITULO ---------- */
+
+        h2 {
+            color: #1d4e89;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- CAMPOS ---------- */
+
+        .campo {
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #1d4e89;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+            input:focus, select:focus {
+                border-color: #1d4e89;
+                outline: none;
+                box-shadow: 0 0 5px rgba(29,78,137,0.4);
+            }
+
+        /* ---------- BOTON ---------- */
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: #d62828;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            button:hover {
+                background: #b71c1c;
+            }
+
+        /* ---------- ERROR ---------- */
+
+        .error {
+            color: #d62828;
+            font-size: 14px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+
+        @media (max-width:500px) {
+
+            .contenedor {
+                padding: 25px;
+            }
+
+            .logo {
+                width: 180px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <img src="logo_umad.png" class="logo">
+
+        <h2>Registro para Examen de Ubicación</h2>
+
+        <form id="registroForm">
+
+            <div class="campo">
+                <label>Nombre completo</label>
+                <input type="text" id="nombre" required>
+            </div>
+
+            <div class="campo">
+                <label>Correo electrónico</label>
+                <input type="email" id="correo" required>
+            </div>
+
+            <div class="campo">
+                <label>Número de teléfono</label>
+                <input type="text" id="telefono" maxlength="10" required>
+            </div>
+
+            <div class="campo">
+                <label>Edad</label>
+                <input type="number" id="edad" min="5" max="100" required>
+            </div>
+
+            <div class="campo">
+                <label>Nivel estimado</label>
+
+                <select id="nivel" required>
+
+                    <option value="">Seleccione su nivel</option>
+                    <option>A1 Básico</option>
+                    <option>A2 Elemental</option>
+                    <option>B1 Intermedio</option>
+                    <option>B2 Intermedio Alto</option>
+                    <option>C1 Avanzado</option>
+
+                </select>
+
+            </div>
+
+            <div class="error" id="error"></div>
+
+            <button type="submit">
+                Iniciar examen
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+
+/* CAMPOS */
+
+const form=document.getElementById("registroForm");
+
+const nombre=document.getElementById("nombre");
+const correo=document.getElementById("correo");
+const telefono=document.getElementById("telefono");
+const edad=document.getElementById("edad");
+const nivel=document.getElementById("nivel");
+const error=document.getElementById("error");
+
+/* SOLO NUMEROS TELEFONO */
+
+telefono.addEventListener("input",function(){
+
+this.value=this.value.replace(/[^0-9]/g,"");
+
+});
+
+/* ENTER PASA AL SIGUIENTE CAMPO */
+
+const campos=[nombre,correo,telefono,edad,nivel];
+
+campos.forEach((campo,i)=>{
+
+campo.addEventListener("keydown",function(e){
+
+if(e.key==="Enter"){
+
+e.preventDefault();
+
+if(i < campos.length-1){
+
+campos[i+1].focus();
+
+}
+
+}
+
+});
+
+});
+
+/* VALIDACION EMAIL */
+
+function validarEmail(email){
+
+const regex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+return regex.test(email);
+
+}
+
+/* VALIDACION FORMULARIO */
+
+        form.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            error.innerText = "";
+
+            /* VALIDAR NOMBRE */
+
+            if (nombre.value.trim().length < 3) {
+
+                error.innerText = "Ingrese su nombre completo";
+
+                nombre.focus();
+                return;
+
+            }
+
+            /* VALIDAR EMAIL */
+
+            if (!validarEmail(correo.value)) {
+
+                error.innerText = "Ingrese un correo válido";
+
+                correo.focus();
+                return;
+
+            }
+
+            /* VALIDAR TELEFONO */
+
+            if (telefono.value.length !== 10) {
+
+                error.innerText = "El teléfono debe tener 10 dígitos";
+
+                telefono.focus();
+                return;
+
+            }
+
+            /* VALIDAR EDAD */
+
+            if (edad.value < 5 || edad.value > 100) {
+
+                error.innerText = "Ingrese una edad válida";
+
+                edad.focus();
+                return;
+
+            }
+
+            /* VALIDAR NIVEL */
+
+            if (nivel.value === "") {
+
+                error.innerText = "Seleccione su nivel estimado";
+
+                nivel.focus();
+                return;
+
+            }
+
+            /* GUARDAR DATOS */
+
+            let datos = {
+
+                nombre: nombre.value,
+                correo: correo.value,
+                telefono: telefono.value,
+                edad: edad.value,
+                nivel: nivel.value
+
+            };
+
+
+            /* GUARDAR NOMBRE PARA EL CERTIFICADO */
+
+            localStorage.setItem("nombre", nombre.value);
+
+            /* GUARDAR REGISTRO */
+
+            localStorage.setItem("registro", JSON.stringify(datos));
+
+            /* IR AL EXAMEN */
+
+            window.location.href = "menu_examen.html";
+
+        });
+
+    </script>
+
+</body>
+</html>

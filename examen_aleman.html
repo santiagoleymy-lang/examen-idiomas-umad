@@ -1,0 +1,1297 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German Placement Test</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+
+        /* ---------- RESET ---------- */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: Arial,Helvetica,sans-serif;
+            background: linear-gradient(135deg,#4fa3d1,#eaf6ff);
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---------- CONTENEDOR ---------- */
+
+        .contenedor {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.25);
+        }
+
+        /* ---------- LOGO ---------- */
+
+        .logo {
+            display: block;
+            margin: auto;
+            width: 180px;
+            max-width: 80%;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- TITULO ---------- */
+
+        h1 {
+            text-align: center;
+            color: #1d4e89;
+            margin-bottom: 15px;
+        }
+
+        /* ---------- BARRA PROGRESO ---------- */
+
+        .barra {
+            width: 100%;
+            height: 18px;
+            background: #ddd;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        #progreso {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg,#1d4e89,#4fa3d1);
+            border-radius: 10px;
+            transition: width .35s ease;
+        }
+
+        /* ---------- SECCIONES ---------- */
+
+        .seccion {
+            margin-top: 30px;
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+
+            .seccion h3 {
+                color: #1d4e89;
+                margin-bottom: 10px;
+            }
+
+        /* ---------- OPCIONES ---------- */
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid #ddd;
+            transition: .25s;
+            background: white;
+        }
+
+            label:hover {
+                border-color: #1d4e89;
+                background: #f0f6ff;
+            }
+
+            label:has(input:checked) {
+                border-color: #1d4e89;
+                background: #eaf3ff;
+                transform: scale(1.02);
+            }
+
+        /* ---------- BOTONES ---------- */
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            background: #d62828;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+            button:hover {
+                background: #b71c1c;
+                transform: translateY(-1px);
+            }
+
+        /* ---------- MODAL ---------- */
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,.6);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .modalContenido {
+            background: white;
+            padding: 40px;
+            border-radius: 14px;
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(0,0,0,.3);
+            animation: aparecer .4s ease forwards;
+        }
+
+        /* ---------- ANIMACION MODAL ---------- */
+
+        @keyframes aparecer {
+            0% {
+                opacity: 0;
+                transform: scale(.9) translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* ---------- CHECK ANIMATION ---------- */
+
+        .checkmark-circle {
+            width: 100px;
+            height: 100px;
+            margin: auto;
+        }
+
+            .checkmark-circle svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .checkmark-circle circle {
+                fill: none;
+                stroke: #4CAF50;
+                stroke-width: 7;
+                stroke-dasharray: 314;
+                stroke-dashoffset: 314;
+                animation: circleAnim .6s ease forwards;
+            }
+
+            .checkmark-circle path {
+                fill: none;
+                stroke: #4CAF50;
+                stroke-width: 7;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-dasharray: 60;
+                stroke-dashoffset: 60;
+                animation: checkAnim .5s .6s ease forwards;
+            }
+
+        @keyframes circleAnim {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes checkAnim {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* ---------- LOADER ---------- */
+
+        .loader {
+            width: 70px;
+            height: 70px;
+            border: 6px solid #eee;
+            border-top: 6px solid #1d4e89;
+            border-radius: 50%;
+            margin: auto;
+            animation: giro 1s linear infinite;
+        }
+
+        @keyframes giro {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ---------- CERTIFICADO ---------- */
+
+        .certificado {
+            display: none;
+            width: 900px;
+            max-width: 95%;
+            margin: 50px auto;
+            padding: 60px 40px;
+            background: white;
+            border: 8px solid #1d4e89;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,.2);
+            position: relative;
+        }
+
+            .certificado h2 {
+                font-size: 36px;
+                color: #1d4e89;
+                margin-bottom: 30px;
+            }
+
+        .nombre {
+            font-size: 26px;
+            margin-top: 10px;
+        }
+
+        .puntaje {
+            font-size: 22px;
+            margin-top: 15px;
+        }
+
+        .nivel {
+            font-size: 28px;
+            color: #d62828;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* ---------- CEFR ---------- */
+
+        .cefr {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+            .cefr div {
+                width: 70px;
+                padding: 12px;
+                background: #ddd;
+                border-radius: 6px;
+                font-weight: bold;
+                text-align: center;
+            }
+
+        .activo {
+            background: #d62828;
+            color: white;
+        }
+
+        /* ---------- ENCUESTA ---------- */
+
+        .opcionesEncuesta {
+            margin-top: 20px;
+            text-align: left;
+            max-width: 320px;
+            margin: auto;
+        }
+
+        .opcion {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+            .opcion:hover {
+                border-color: #1d4e89;
+                background: #f3f7ff;
+            }
+
+        /* ---------- ERROR ---------- */
+
+        .mensajeError {
+            display: none;
+            margin-top: 12px;
+            color: #d62828;
+            font-weight: bold;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        /* ---------- WATERMARK ---------- */
+
+        #watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%) rotate(-30deg);
+            font-size: 80px;
+            color: rgba(0,0,0,.08);
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 1;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+
+        @media(max-width:768px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .contenedor {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            button {
+                font-size: 16px;
+            }
+
+            .certificado {
+                padding: 40px 25px;
+            }
+        }
+
+        @media(max-width:480px) {
+
+            .contenedor {
+                padding: 20px;
+            }
+
+            .logo {
+                width: 140px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            label {
+                font-size: 15px;
+            }
+
+            button {
+                padding: 14px;
+                font-size: 16px;
+            }
+
+            .certificado {
+                padding: 30px 15px;
+            }
+
+                .certificado h2 {
+                    font-size: 28px;
+                }
+
+            .nombre {
+                font-size: 22px;
+            }
+
+            .nivel {
+                font-size: 24px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <img src="logo_umad.png" class="logo">
+
+        <h1>German Placement Test</h1>
+        <p style="text-align:center;color:#555;font-size:16px;margin-bottom:20px;">
+            IMPORTANTE: Mantenerse en esta pagina, de lo contrario su examen sera cancelado automaticamente.
+        </p>
+
+        <div class="barra">
+            <div id="progreso"></div>
+        </div>
+
+        <div id="preguntas">
+
+            <!-- A1 -->
+            <div class="seccion">
+                <h3>A1 Niveau</h3>
+
+                <p>1. Ich ___ Student.</p>
+                <label><input type="radio" name="q1" value="0"> bist</label>
+                <label><input type="radio" name="q1" value="1"> bin</label>
+                <label><input type="radio" name="q1" value="0"> sind</label>
+
+                <p>2. Wie ___ du?</p>
+                <label><input type="radio" name="q2" value="0"> heißen</label>
+                <label><input type="radio" name="q2" value="1"> heißt</label>
+                <label><input type="radio" name="q2" value="0"> heiß</label>
+
+                <p>3. Ich komme ___ Mexiko.</p>
+                <label><input type="radio" name="q3" value="0"> mit</label>
+                <label><input type="radio" name="q3" value="1"> aus</label>
+                <label><input type="radio" name="q3" value="0"> zu</label>
+
+                <p>4. Das ___ ein Buch.</p>
+                <label><input type="radio" name="q4" value="1"> ist</label>
+                <label><input type="radio" name="q4" value="0"> bist</label>
+                <label><input type="radio" name="q4" value="0"> sind</label>
+
+                <p>5. Wir ___ Deutsch.</p>
+                <label><input type="radio" name="q5" value="0"> lernt</label>
+                <label><input type="radio" name="q5" value="1"> lernen</label>
+                <label><input type="radio" name="q5" value="0"> lerne</label>
+            </div>
+
+
+            <!-- A2 -->
+            <div class="seccion">
+                <h3>A2 Niveau</h3>
+
+                <p>6. Ich ___ gestern ins Kino gegangen.</p>
+                <label><input type="radio" name="q6" value="0"> habe</label>
+                <label><input type="radio" name="q6" value="1"> bin</label>
+                <label><input type="radio" name="q6" value="0"> war</label>
+
+                <p>7. Sie ___ jeden Morgen Kaffee.</p>
+                <label><input type="radio" name="q7" value="0"> trinken</label>
+                <label><input type="radio" name="q7" value="1"> trinkt</label>
+                <label><input type="radio" name="q7" value="0"> trinkst</label>
+
+                <p>8. Wir fahren ___ Berlin.</p>
+                <label><input type="radio" name="q8" value="0"> bei</label>
+                <label><input type="radio" name="q8" value="1"> nach</label>
+                <label><input type="radio" name="q8" value="0"> zu</label>
+
+                <p>9. Mein Bruder ist ___ als ich.</p>
+                <label><input type="radio" name="q9" value="1"> größer</label>
+                <label><input type="radio" name="q9" value="0"> größte</label>
+                <label><input type="radio" name="q9" value="0"> groß</label>
+
+                <p>10. Ich ___ gerade Musik.</p>
+                <label><input type="radio" name="q10" value="0"> hören</label>
+                <label><input type="radio" name="q10" value="1"> höre</label>
+                <label><input type="radio" name="q10" value="0"> hörst</label>
+            </div>
+
+
+            <!-- B1 -->
+            <div class="seccion">
+                <h3>B1 Niveau</h3>
+
+                <p>11. Wenn es regnet, ___ wir zu Hause.</p>
+                <label><input type="radio" name="q11" value="0"> geblieben</label>
+                <label><input type="radio" name="q11" value="1"> bleiben</label>
+                <label><input type="radio" name="q11" value="0"> bleibt</label>
+
+                <p>12. Ich wohne hier ___ fünf Jahren.</p>
+                <label><input type="radio" name="q12" value="0"> für</label>
+                <label><input type="radio" name="q12" value="1"> seit</label>
+                <label><input type="radio" name="q12" value="0"> von</label>
+
+                <p>13. Sie hat ihre Hausaufgaben schon ___.</p>
+                <label><input type="radio" name="q13" value="0"> machen</label>
+                <label><input type="radio" name="q13" value="1"> gemacht</label>
+                <label><input type="radio" name="q13" value="0"> machte</label>
+
+                <p>14. Er sagte, dass er müde ___.</p>
+                <label><input type="radio" name="q14" value="0"> ist</label>
+                <label><input type="radio" name="q14" value="1"> war</label>
+                <label><input type="radio" name="q14" value="0"> sein</label>
+
+                <p>15. Ich lese gern Bücher, ___ ich Zeit habe.</p>
+                <label><input type="radio" name="q15" value="0"> weil</label>
+                <label><input type="radio" name="q15" value="1"> wenn</label>
+                <label><input type="radio" name="q15" value="0"> dass</label>
+            </div>
+
+
+            <!-- B2 -->
+            <div class="seccion">
+                <h3>B2 Niveau</h3>
+
+                <p>16. Wenn ich mehr Zeit ___, würde ich reisen.</p>
+                <label><input type="radio" name="q16" value="1"> hätte</label>
+                <label><input type="radio" name="q16" value="0"> habe</label>
+                <label><input type="radio" name="q16" value="0"> hatte</label>
+
+                <p>17. Sie schlug vor, früher ___.</p>
+                <label><input type="radio" name="q17" value="0"> gehen</label>
+                <label><input type="radio" name="q17" value="1"> zu gehen</label>
+                <label><input type="radio" name="q17" value="0"> ging</label>
+
+                <p>18. Das Buch ___ von Goethe geschrieben.</p>
+                <label><input type="radio" name="q18" value="0"> war</label>
+                <label><input type="radio" name="q18" value="1"> wurde</label>
+                <label><input type="radio" name="q18" value="0"> hat</label>
+
+                <p>19. Kaum ___ der Film begonnen, als er kam.</p>
+                <label><input type="radio" name="q19" value="1"> hatte</label>
+                <label><input type="radio" name="q19" value="0"> hat</label>
+                <label><input type="radio" name="q19" value="0"> haben</label>
+
+                <p>20. Ich wünschte, ich ___ Französisch sprechen.</p>
+                <label><input type="radio" name="q20" value="0"> kann</label>
+                <label><input type="radio" name="q20" value="1"> könnte</label>
+                <label><input type="radio" name="q20" value="0"> werde</label>
+            </div>
+
+
+            <!-- C1 -->
+            <div class="seccion">
+                <h3>C1 Niveau</h3>
+
+                <p>21. Nicht nur ___ der Test schwierig, sondern auch sehr lang.</p>
+                <label><input type="radio" name="q21" value="0"> ist</label>
+                <label><input type="radio" name="q21" value="1"> war</label>
+                <label><input type="radio" name="q21" value="0"> sind</label>
+
+                <p>22. Sie hat die Tendenz, zu spät ___.</p>
+                <label><input type="radio" name="q22" value="0"> kommen</label>
+                <label><input type="radio" name="q22" value="1"> zu kommen</label>
+                <label><input type="radio" name="q22" value="0"> kommt</label>
+
+                <p>23. Hätte ich es gewusst, ___ ich dir geholfen.</p>
+                <label><input type="radio" name="q23" value="1"> hätte</label>
+                <label><input type="radio" name="q23" value="0"> habe</label>
+                <label><input type="radio" name="q23" value="0"> hatte</label>
+
+                <p>24. Der Vorschlag wurde ___ seiner Vorteile abgelehnt.</p>
+                <label><input type="radio" name="q24" value="0"> obwohl</label>
+                <label><input type="radio" name="q24" value="1"> trotz</label>
+                <label><input type="radio" name="q24" value="0"> weil</label>
+
+                <p>25. Es ist wichtig, dass er pünktlich ___.</p>
+                <label><input type="radio" name="q25" value="0"> ist</label>
+                <label><input type="radio" name="q25" value="1"> sei</label>
+                <label><input type="radio" name="q25" value="0"> war</label>
+            </div>
+
+            <button onclick="calcularAciertos()">Calcular aciertos</button>
+
+        </div>
+
+
+
+    </div>
+
+    <div class="certificado" id="certificado">
+
+        <div id="watermark"></div>
+
+        <h2>German  Placement Certificate</h2>
+
+        <p style="color:#555;font-size:18px;margin-top:-20px;">
+            Centro de Idiomas UMAD
+        </p>
+
+        <div class="nombre" id="nombre"></div>
+        <div class="puntaje" id="puntaje"></div>
+        <div class="nivel" id="nivel"></div>
+
+        <p>Nivel CEFR</p>
+
+        <div class="cefr">
+            <div id="A0">A0</div>
+            <div id="A1">A1</div>
+            <div id="A2">A2</div>
+            <div id="B1">B1</div>
+            <div id="B2">B2</div>
+            <div id="C1">C1</div>
+        </div>
+
+        <button onclick="descargarCertificado()" id="btnDescargar">
+            Descargar certificado
+        </button>
+        <button onclick="cerrarExamen()" id="btnCerrar" style="display:none;">Cerrar examen</button>
+
+    </div>
+
+
+    <!-- MODAL CALCULO -->
+
+    <div class="modal" id="modalCalculo">
+
+        <div class="modalContenido">
+
+            <div id="animacionCalculo">
+
+                <h2>Calculando aciertos...</h2>
+
+                <div style="font-size:50px;font-weight:bold;margin-top:10px;" id="contador">
+                    0%
+                </div>
+
+            </div>
+
+            <div id="resultadoCorrecto" style="display:none;">
+
+                <div class="checkmark-circle">
+                    <svg viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" />
+                        <path d="M30 52 L45 67 L72 38" />
+                    </svg>
+                </div>
+
+                <h2 style="margin-top:15px;">Respuestas calculadas correctamente</h2>
+
+                <button onclick="cerrarCalculo()">Mostrar resultados</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL FINAL -->
+
+    <div class="modal" id="modalFinal">
+
+        <div class="modalContenido">
+
+            <div class="checkmark-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" />
+                    <path d="M30 52 L45 67 L72 38" />
+                </svg>
+            </div>
+
+            <h2 style="margin-top:20px;color:#1d4e89;">
+                Examen finalizado correctamente
+            </h2>
+
+            <p style="font-size:17px;margin-top:10px;">
+                ¿Te gustaría que el <b>Centro de Idiomas UMAD</b> te contacte
+                para continuar con tu proceso de inscripción?
+            </p>
+
+            <div class="opcionesEncuesta">
+
+                <label class="opcion">
+
+                    <input type="radio" name="interes" value="Sí estoy interesado">
+
+                    <span>Sí, me encuentro interesado</span>
+
+                </label>
+
+                <label class="opcion">
+
+                    <input type="radio" name="interes" value="No estoy interesado">
+
+                    <span>No me encuentro del todo interesado</span>
+
+                </label>
+
+            </div>
+
+            <p id="mensajeEncuesta" class="mensajeError">
+                Debes seleccionar una opción para continuar.
+            </p>
+
+            <button onclick="procesarEncuesta()" class="botonContinuar">
+                Continuar
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modalEnvio">
+
+        <div class="modalContenido">
+
+            <div class="loader"></div>
+
+            <h2 style="margin-top:20px;color:#1d4e89;">
+                Enviando respuestas...
+            </h2>
+
+            <p style="color:#555;">
+                Por favor espera un momento
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modalConfirmacion">
+
+        <div class="modalContenido">
+
+            <div class="checkmark-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" />
+                    <path d="M30 52 L45 67 L72 38" />
+                </svg>
+            </div>
+
+            <h2 style="margin-top:20px;color:#1d4e89;">
+                Respuestas enviadas correctamente
+            </h2>
+
+            <p style="color:#555;">
+                Gracias por completar el examen de ubicación.
+            </p>
+
+        </div>
+
+
+    </div>
+
+    <div class="modal" id="modalAdvertencia">
+
+        <div class="modalContenido">
+
+            <h2 style="color:#d62828;">Atención</h2>
+
+            <p style="font-size:17px;color:#555;margin-top:10px;">
+                Debes responder todas las preguntas antes de calcular tus resultados.
+            </p>
+
+            <button onclick="cerrarAdvertencia()" style="background:#1d4e89;margin-top:20px;">
+                Entendido
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let examenFinalizado = false;
+
+
+        document.querySelectorAll("input[type=radio]").forEach(r => {
+            r.addEventListener("change", () => {
+
+                let respondidas = 0;
+
+                for (let i = 1; i <= 25; i++) {
+                    if (document.querySelector('input[name="q' + i + '"]:checked'))
+                        respondidas++;
+                }
+
+                document.getElementById("progreso").style.width = (respondidas / 25) * 100 + "%";
+
+            });
+        });
+
+        function calcularAciertos() {
+
+            let respondidas = 0;
+
+            for (let i = 1; i <= 25; i++) {
+
+                if (document.querySelector('input[name="q' + i + '"]:checked')) {
+                    respondidas++;
+                }
+
+            }
+
+            if (respondidas < 25) {
+
+                document.getElementById("modalAdvertencia").style.display = "flex";
+
+                return;
+
+            }
+
+            examenFinalizado = true;
+
+            bloquearNavegacion();
+
+            document.getElementById("modalCalculo").style.display = "flex";
+
+            let porcentaje = 0;
+
+            let contador = document.getElementById("contador");
+
+            let intervalo = setInterval(() => {
+
+                porcentaje++;
+
+                contador.innerHTML = porcentaje + "%";
+
+                if (porcentaje >= 100) {
+
+                    clearInterval(intervalo);
+
+                    setTimeout(() => {
+
+                        document.getElementById("animacionCalculo").style.display = "none";
+                        document.getElementById("resultadoCorrecto").style.display = "block";
+
+                    }, 500);
+
+                }
+
+            }, 15);
+
+        }
+
+        function cerrarCalculo() {
+
+            document.getElementById("modalCalculo").style.display = "none";
+
+            mostrarResultados();
+
+        }
+
+        function mostrarResultados() {
+
+            let puntos = 0;
+
+            for (let i = 1; i <= 25; i++) {
+
+                let r = document.querySelector('input[name="q' + i + '"]:checked');
+
+                if (r && r.value == "1") puntos++;
+
+            }
+
+            let nivel = "A0";
+
+            if (puntos >= 3 && puntos <= 5) {
+                nivel = "A1";
+            }
+            else if (puntos >= 6 && puntos <= 10) {
+                nivel = "A2";
+            }
+            else if (puntos >= 11 && puntos <= 15) {
+                nivel = "B1";
+            }
+            else if (puntos >= 16 && puntos <= 20) {
+                nivel = "B2";
+            }
+            else if (puntos >= 21) {
+                nivel = "C1";
+            }
+
+            localStorage.setItem("aciertos", puntos);
+            localStorage.setItem("nivelObtenido", nivel);
+
+            let nombre = localStorage.getItem("nombre") || "Student";
+
+            /* MOSTRAR CERTIFICADO */
+
+            document.getElementById("certificado").style.display = "block";
+
+            /* MOSTRAR DATOS */
+
+            document.getElementById("nombre").innerHTML = "Student: " + nombre;
+
+            document.getElementById("puntaje").innerHTML = "Score: " + puntos + " / 25";
+
+            document.getElementById("nivel").innerHTML = "Estimated Level: " + nivel;
+
+            /* ACTIVAR NIVEL */
+
+            document.querySelectorAll(".cefr div").forEach(el => el.classList.remove("activo"));
+
+            document.getElementById(nivel).classList.add("activo");
+
+
+        }
+
+        function cerrarExamen() {
+
+            document.getElementById("modalFinal").style.display = "flex";
+
+        }
+
+        function irFormulario() {
+
+            window.location.replace("registro.html")
+
+        }
+        async function descargarCertificado() {
+
+            const { jsPDF } = window.jspdf;
+
+            const certificado = document.getElementById("certificado");
+
+            const botonDescargar = document.getElementById("btnDescargar");
+
+            /* ocultar botón para que no salga en el pdf */
+
+            botonDescargar.style.display = "none";
+
+            /* generar imagen */
+
+            const canvas = await html2canvas(certificado, {
+                scale: 3,
+                useCORS: true
+            });
+
+            const imgData = canvas.toDataURL("image/png");
+
+            /* crear pdf */
+
+            const pdf = new jsPDF({
+                orientation: "landscape",
+                unit: "mm",
+                format: "a4"
+            });
+
+            /* tamaño pdf */
+
+            const pageWidth = 297;
+            const pageHeight = 210;
+
+            pdf.addImage(imgData, 'PNG', 10, 10, pageWidth - 20, pageHeight - 20);
+
+            pdf.save("certificado.pdf");
+
+            /* ocultar botón descargar */
+
+            botonDescargar.style.display = "none";
+
+            /* mostrar botón cerrar examen */
+
+            document.getElementById("btnCerrar").style.display = "block";
+
+        }
+
+        function procesarEncuesta() {
+
+            let opcion = document.querySelector('input[name="interes"]:checked')
+
+            let mensaje = document.getElementById("mensajeEncuesta")
+
+            if (!opcion) {
+
+                mensaje.style.display = "block"
+
+                return
+
+            }
+
+            /* guardar respuesta */
+
+            localStorage.setItem("interesEncuesta", opcion.value)
+
+            /* Enviar a excel */
+
+            enviarDatosExcel();
+
+            /* cerrar encuesta */
+
+            document.getElementById("modalFinal").style.display = "none"
+
+            /* mostrar animacion envio */
+
+            document.getElementById("modalEnvio").style.display = "flex"
+
+            /* esperar */
+
+            setTimeout(() => {
+
+                document.getElementById("modalEnvio").style.display = "none"
+
+                document.getElementById("modalConfirmacion").style.display = "flex"
+
+            }, 2500)
+
+            /* redireccion automatica */
+            setTimeout(() => {
+
+                /* desactivar bloqueo antes de salir */
+                window.onbeforeunload = null;
+
+                window.location.replace("registro.html");
+
+            }, 5000)
+
+        }
+
+        /* DETECTAR CAMBIO DE PESTAÑA */
+        document.addEventListener("visibilitychange", function () {
+
+            if (document.hidden) {
+
+                cancelarExamen();
+
+            }
+
+        });
+
+        /* BLOQUEAR BOTON ATRAS */
+
+        history.pushState(null, null, location.href);
+
+        window.addEventListener("popstate", function () {
+
+            if (examenFinalizado) {
+
+                history.pushState(null, null, location.href);
+
+            } else {
+
+                cancelarExamen();
+
+            }
+
+        });
+
+        document.addEventListener("keydown", function (e) {
+
+            if (e.key === "F5" || (e.ctrlKey && e.key === "r")) {
+
+                e.preventDefault();
+
+                if (!examenFinalizado) {
+
+                    cancelarExamen();
+
+                }
+
+            }
+
+        });
+
+        document.addEventListener("contextmenu", function (e) {
+
+            e.preventDefault();
+
+        });
+
+        function cancelarExamen() {
+
+            if (examenFinalizado) return;
+
+            document.body.innerHTML = `
+<div style="
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#4fa3d1,#eaf6ff);
+font-family:Arial;
+text-align:center;
+">
+
+<div style="
+background:white;
+padding:50px;
+border-radius:14px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+max-width:500px;
+">
+
+<h2 style="color:#d62828;font-size:32px;margin-bottom:15px;">
+Examen cancelado
+</h2>
+
+<p style="color:#555;font-size:18px;">
+El examen fue cancelado porque abandonaste la ventana del examen o realizaste una acción no permitida.
+</p>
+
+</div>
+
+</div>
+`;
+
+            setTimeout(function () {
+
+                window.location.replace("registro.html");
+
+            }, 1000);
+
+        }
+
+        document.addEventListener("keydown", function (e) {
+
+            if (e.key === "F12") {
+                e.preventDefault();
+            }
+
+            if (e.ctrlKey && e.shiftKey && e.key === "I") {
+                e.preventDefault();
+            }
+
+            if (e.ctrlKey && e.shiftKey && e.key === "C") {
+                e.preventDefault();
+            }
+
+            if (e.ctrlKey && e.shiftKey && e.key === "J") {
+                e.preventDefault();
+            }
+
+        });
+
+        document.addEventListener("copy", function (e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener("paste", function (e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener("cut", function (e) {
+            e.preventDefault();
+        });
+
+        const nav = performance.getEntriesByType("navigation");
+
+        if (nav.length && nav[0].type === "reload") {
+
+            if (!examenFinalizado) {
+
+                cancelarExamen();
+
+            }
+
+        }
+
+        document.addEventListener("keydown", function (e) {
+
+            // Print Screen
+            if (e.key === "PrintScreen") {
+                e.preventDefault();
+                cancelarExamen();
+            }
+
+            // Windows + Shift + S (recorte en Windows)
+            if (e.key === "S" && e.shiftKey && e.metaKey) {
+                e.preventDefault();
+                cancelarExamen();
+            }
+
+        });
+
+        window.addEventListener("blur", function () {
+
+            cancelarExamen();
+
+        });
+
+        document.getElementById("watermark").innerText =
+            localStorage.getItem("nombre");
+
+        function cerrarAdvertencia() {
+
+            document.getElementById("modalAdvertencia").style.display = "none";
+
+        }
+
+        function bloquearNavegacion() {
+
+            history.pushState(null, null, location.href);
+
+            window.onpopstate = function () {
+                history.pushState(null, null, location.href);
+            };
+
+            window.onbeforeunload = function () {
+                return "";
+            };
+
+            document.addEventListener("keydown", function (e) {
+
+                if (e.key === "F5" || (e.ctrlKey && e.key === "r")) {
+                    e.preventDefault();
+                }
+
+            });
+
+        }
+
+        document.querySelectorAll(".seccion").forEach(seccion => {
+
+            const preguntas = seccion.querySelectorAll("p");
+
+            preguntas.forEach(pregunta => {
+
+                let opciones = [];
+                let siguiente = pregunta.nextElementSibling;
+
+                while (siguiente && siguiente.tagName === "LABEL") {
+                    opciones.push(siguiente);
+                    siguiente = siguiente.nextElementSibling;
+                }
+
+                if (opciones.length > 0) {
+
+                    opciones.sort(() => Math.random() - 0.5);
+
+                    opciones.forEach(opcion => {
+                        pregunta.parentNode.insertBefore(opcion, siguiente);
+                    });
+
+                }
+
+            });
+
+        });
+
+        function enviarDatosExcel() {
+
+            const URL_EXCEL = "https://script.google.com/macros/s/AKfycbwSfADrSmTg_TsjUIEVyDNquTv1qcWwlbGrpCm2YPfTuMn5RZwUMOGhlklQAnt8D-kJLw/exec";
+
+            let registro = JSON.parse(localStorage.getItem("registro"));
+
+            fetch(URL_EXCEL, {
+
+                method: "POST",
+                mode: "no-cors",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    nombre: registro.nombre,
+                    correo: registro.correo,
+                    numero: registro.telefono,
+                    edad: registro.edad,
+                    nivel: registro.nivel,
+
+                    examen: localStorage.getItem("tipoExamen"),
+                    aciertos: localStorage.getItem("aciertos"),
+                    nivelObtenido: localStorage.getItem("nivelObtenido"),
+                    interes: localStorage.getItem("interesEncuesta")
+
+                })
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seleccionar examen</title>
+
+    <style>
+
+        /* RESET */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* BODY */
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg,#4fa3d1,#eaf6ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* CONTENEDOR */
+
+        .contenedor {
+            background: white;
+            padding: 40px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        /* TITULO */
+
+        h2 {
+            color: #1d4e89;
+            margin-bottom: 25px;
+            font-size: 26px;
+        }
+
+        /* BOTONES */
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: all .2s ease;
+        }
+
+        /* INGLES */
+
+        .ingles {
+            background: #d62828;
+        }
+
+        /* ALEMAN */
+
+        .aleman {
+            background: #1d4e89;
+        }
+
+        /* HOVER */
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+            opacity: .95;
+        }
+
+        /* TABLETS */
+
+        @media(max-width:768px) {
+
+            .contenedor {
+                padding: 30px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            button {
+                font-size: 17px;
+            }
+        }
+
+        /* CELULARES */
+
+        @media(max-width:480px) {
+
+            body {
+                align-items: flex-start;
+                padding-top: 30px;
+            }
+
+            .contenedor {
+                padding: 25px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            button {
+                font-size: 16px;
+                padding: 14px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h2>Seleccione el examen de nivel</h2>
+
+        <button class="ingles" onclick="seleccionarExamen('Ingles')">
+            Examen de Inglés
+        </button>
+
+        <br>
+
+        <button class="aleman" onclick="seleccionarExamen('Aleman')">
+            Examen de Alemán
+        </button>
+    </div>
+
+    <script>
+
+        function seleccionarExamen(tipo) {
+
+            localStorage.setItem("tipoExamen", tipo);
+
+            if (tipo === "Ingles") {
+                window.location.href = "examen_ingles.html";
+            }
+
+            if (tipo === "Aleman") {
+                window.location.href = "examen_aleman.html";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
